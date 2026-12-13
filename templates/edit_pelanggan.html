@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Pelanggan</title>
+</head>
+<body>
+
+    <h1>Edit Data Pelanggan</h1>
+
+    <form method="POST">
+
+        <label>Nama Pelanggan:</label><br>
+        <input
+            type="text"
+            name="nama_pelanggan"
+            value="{{ pelanggan[1] or '' }}"
+            required
+        >
+        <br><br>
+
+        <label>Nomor Telepon:</label><br>
+        <input
+            type="text"
+            name="no_telp"
+            value="{{ pelanggan[2] or '' }}"
+        >
+        <br><br>
+
+        <label>Alamat:</label><br>
+        <textarea name="alamat">{{ pelanggan[3] or '' }}</textarea>
+        <br><br>
+
+        <label>Email:</label><br>
+        <input
+            type="email"
+            name="email"
+            value="{{ pelanggan[4] or '' }}"
+        >
+        <br><br>
+
+        <button type="submit">Simpan Perubahan</button>
+
+    </form>
+
+    <br>
+    <a href="/pelanggan">Kembali</a>
+
+</body>
+</html>

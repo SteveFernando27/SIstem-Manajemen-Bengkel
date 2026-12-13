@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Pelanggan</title>
+</head>
+<body>
+
+    <h1>Tambah Pelanggan Baru</h1>
+
+    <form action="/pelanggan/tambah" method="POST">
+
+        <label>Nama Pelanggan:</label><br>
+        <input type="text" name="nama_pelanggan" required>
+        <br><br>
+
+        <label>Nomor Telepon:</label><br>
+        <input type="text" name="no_telp">
+        <br><br>
+
+        <label>Alamat:</label><br>
+        <textarea name="alamat"></textarea>
+        <br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email">
+        <br><br>
+
+        <button type="submit">Simpan Pelanggan</button>
+
+    </form>
+
+    <br>
+
+    <a href="/pelanggan">Kembali ke Data Pelanggan</a>
+
+</body>
+</html>

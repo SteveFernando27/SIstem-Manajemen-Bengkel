@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Management System</title>
+</head>
+<body>
+
+    <h1>Sistem Informasi Manajemen Bengkel Motor</h1>
+
+    <p>Selamat datang di aplikasi bengkel!</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}   
+
+    <a href="/servis/tambah">Buat Transaksi Servis</a>
+    <br>
+    <a href="/servis">Daftar Transaksi Servis</a>
+    <br>
+    <a href="/layanan">Data Layanan</a>
+    <br>
+    <a href="/sparepart">Data Sparepart</a>
+    <br>
+    <a href="/stok_masuk">Restock Sparepart</a>
+    <br>
+    <a href="/kendaraan">Data Kendaraan</a>
+    <br>
+    <a href="/pelanggan">Lihat Data Pelanggan</a>
+    <br>
+    <a href="/mekanik">Data Mekanik</a>
+
+    <h3>Status Aplikasi</h3>
+    <p>Flask berhasil dijalankan.</p>
+
+</body>
+</html>
