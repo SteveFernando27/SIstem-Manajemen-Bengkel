@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daftar Transaksi Servis</title>
+</head>
+<body>
+
+    <h2>Daftar Transaksi Servis</h2>
+
+    <a href="/servis/tambah">
+        <button type="button">Buat Transaksi Baru</button>
+    </a>
+
+    <br><br>
+
+    <table border="1" cellpadding="8">
+
+        <tr>
+            <th>No Servis</th>
+            <th>Tanggal</th>
+            <th>Nomor Polisi</th>
+            <th>Kendaraan</th>
+            <th>Mekanik</th>
+            <th>Status</th>
+            <th>Aksi</th>
+        </tr>
+
+        {% for s in servis %}
+        <tr>
+            <td>{{ s[1] }}</td>
+            <td>{{ s[2] }}</td>
+            <td>{{ s[3] }}</td>
+            <td>{{ s[4] }} {{ s[5] }}</td>
+            <td>{{ s[6] }}</td>
+            <td>{{ s[7] }}</td>
+
+            <td>
+                <a href="/servis/{{ s[0] }}/detail">
+                    Lihat Detail
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/">Kembali ke Beranda</a>
+
+</body>
+</html>

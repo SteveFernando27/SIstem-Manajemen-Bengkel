@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detail Transaksi Servis</title>
+</head>
+<body>
+
+    <h2>Detail Transaksi Servis</h2>
+
+    <h3>Informasi Servis</h3>
+
+    <p>Nomor Servis: {{ servis[1] }}</p>
+    <p>Tanggal: {{ servis[2] }}</p>
+    <p>Nomor Polisi: {{ servis[5] }}</p>
+    <p>Kendaraan: {{ servis[6] }} {{ servis[7] }}</p>
+    <p>Mekanik: {{ servis[8] }}</p>
+    <p>Keluhan: {{ servis[3] }}</p>
+    <p>Status: {{ servis[4] }}</p>
+
+    <hr>
+
+    <h3>Tambah Layanan</h3>
+
+    <form action="/servis/{{ servis[0] }}/detail/tambah"
+          method="POST">
+
+        <label>Pilih Layanan</label>
+        <br>
+
+        <select name="id_layanan" required>
+            <option value="">-- Pilih Layanan --</option>
+
+            {% for l in layanan %}
+                <option value="{{ l[0] }}">
+                    {{ l[1] }} - Rp{{ l[2] }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Jumlah</label>
+        <br>
+        <input type="number" name="jumlah"
+               min="1" value="1" required>
+
+        <br><br>
+
+        <button type="submit">Tambah Layanan</button>
+
+    </form>
+
+    <hr>
+
+    <h3>Daftar Layanan Servis</h3>
+
+    <table border="1" cellpadding="8">
+
+        <tr>
+            <th>Nama Layanan</th>
+            <th>Jumlah</th>
+            <th>Harga</th>
+            <th>Subtotal</th>
+            <th>Aksi</th>
+        </tr>
+
+        {% for d in detail %}
+        <tr>
+            <td>{{ d[1] }}</td>
+            <td>{{ d[2] }}</td>
+            <td>Rp{{ d[3] }}</td>
+            <td>Rp{{ d[2] * d[3] }}</td>
+            <td>
+                <a href="/servis/{{ servis[0] }}/detail/hapus/{{ d[0] }}"
+                onclick="return confirm('Yakin ingin menghapus layanan ini?')">
+                    Hapus
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <h3>Total Biaya Layanan: Rp{{ total_layanan }}</h3>
+
+    <hr>
+
+    <h3>Tambah Sparepart</h3>
+
+    <form action="/servis/{{ servis[0] }}/sparepart/tambah"
+        method="POST">
+
+        <label>Pilih Sparepart</label>
+        <br>
+
+        <select name="id_sparepart" required>
+            <option value="">-- Pilih Sparepart --</option>
+
+            {% for s in sparepart %}
+                <option value="{{ s[0] }}">
+                    {{ s[1] }} - {{ s[2] }}
+                    (Stok: {{ s[3] }})
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Jumlah Pemakaian</label>
+        <br>
+
+        <input type="number"
+            name="jumlah"
+            min="1"
+            value="1"
+            required>
+
+        <br><br>
+
+        <button type="submit">Tambah Sparepart</button>
+
+    </form>
+
+    <hr>
+
+    <h3>Daftar Sparepart Digunakan</h3>
+
+    <table border="1" cellpadding="8">
+
+        <tr>
+            <th>Nama Sparepart</th>
+            <th>Jumlah</th>
+            <th>Harga</th>
+            <th>Subtotal</th>
+            <th>Aksi</th>
+        </tr>
+
+        {% for d in detail_sparepart %}
+        <tr>
+            <td>{{ d[1] }}</td>
+            <td>{{ d[2] }}</td>
+            <td>Rp{{ d[3] }}</td>
+            <td>Rp{{ d[2] * d[3] }}</td>
+            <td>
+                <a href="/servis/{{ servis[0] }}/sparepart/hapus/{{ d[0] }}"
+                onclick="return confirm('Yakin ingin menghapus sparepart ini? Stok akan dikembalikan.')">
+                    Hapus
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <h3>Total Biaya Sparepart: Rp{{ total_sparepart }}</h3>
+
+    <hr>
+
+    <h2>Ringkasan Biaya Servis</h2>
+
+    <p>Total Layanan: Rp{{ total_layanan }}</p>
+
+    <p>Total Sparepart: Rp{{ total_sparepart }}</p>
+
+    <h3>Total Keseluruhan: Rp{{ total_biaya }}</h3>
+
+    <hr>
+
+    <h3>Pembayaran</h3>
+
+    <a href="/servis/{{ servis[0] }}/pembayaran">
+        <button type="button">Proses Pembayaran</button>
+    </a>
+
+    <br>
+
+   
+    <a href="/">Kembali ke Beranda</a>
+
+</body>
+</html>

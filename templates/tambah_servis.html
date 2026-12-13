@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tambah Transaksi Servis</title>
+</head>
+<body>
+
+    <h2>Tambah Transaksi Servis</h2>
+
+    <form action="/servis/tambah/simpan" method="POST">
+
+        <label>Tanggal Servis</label>
+        <br>
+        <input type="date" name="tanggal_servis" required>
+
+        <br><br>
+
+        <label>Pilih Kendaraan</label>
+        <br>
+        <select name="id_kendaraan" required>
+
+            <option value="">-- Pilih Kendaraan --</option>
+
+            {% for k in kendaraan %}
+                <option value="{{ k[0] }}">
+                    {{ k[1] }} - {{ k[2] }} {{ k[3] }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Pilih Mekanik</label>
+        <br>
+        <select name="id_mekanik" required>
+
+            <option value="">-- Pilih Mekanik --</option>
+
+            {% for m in mekanik %}
+                <option value="{{ m[0] }}">
+                    {{ m[1] }} - {{ m[2] }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Keluhan Pelanggan</label>
+        <br>
+        <textarea name="keluhan"
+                  maxlength="255"
+                  required></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Buat Transaksi Servis
+        </button>
+
+    </form>
+
+    <br>
+    <a href="/">Kembali ke Beranda</a>
+
+</body>
+</html>

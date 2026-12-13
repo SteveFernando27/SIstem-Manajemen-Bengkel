@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Kendaraan</title>
+</head>
+<body>
+
+    <h1>Tambah Data Kendaraan</h1>
+
+    <form method="POST">
+
+        <label>Pemilik Kendaraan</label>
+        <br>
+        <select name="id_pelanggan" required>
+            <option value="">-- Pilih Pelanggan --</option>
+
+            {% for p in pelanggan %}
+            <option value="{{ p[0] }}">
+                {{ p[1] }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Nomor Polisi</label>
+        <br>
+        <input type="text" name="no_polisi" required>
+
+        <br><br>
+
+        <label>Merk</label>
+        <br>
+        <input type="text" name="merk">
+
+        <br><br>
+
+        <label>Model</label>
+        <br>
+        <input type="text" name="model">
+
+        <br><br>
+
+        <label>Tahun</label>
+        <br>
+        <input type="number" name="tahun">
+
+        <br><br>
+
+        <label>Warna</label>
+        <br>
+        <input type="text" name="warna">
+
+        <br><br>
+
+        <button type="submit">Simpan Kendaraan</button>
+
+    </form>
+
+    <br>
+    <a href="/kendaraan">Kembali</a>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tambah Sparepart</title>
+</head>
+<body>
+
+    <h2>Tambah Data Sparepart</h2>
+
+    <form method="POST">
+
+        <label>Nama Sparepart</label><br>
+        <input type="text" name="nama_sparepart" required>
+        <br><br>
+
+        <label>Merk</label><br>
+        <input type="text" name="merk">
+        <br><br>
+
+        <label>Stok</label><br>
+        <input type="number" name="stok" min="0" required>
+        <br><br>
+
+        <label>Harga</label><br>
+        <input type="number" name="harga" min="0"
+               step="0.01" required>
+        <br><br>
+
+        <label>Satuan</label><br>
+        <input type="text" name="satuan"
+               placeholder="Contoh: Pcs, Botol, Set">
+        <br><br>
+
+        <button type="submit">Simpan Sparepart</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('sparepart') }}">Kembali</a>
+
+</body>
+</html>

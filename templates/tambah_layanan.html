@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Layanan</title>
+</head>
+<body>
+
+    <h1>Tambah Layanan Bengkel</h1>
+
+    <form method="POST">
+
+        <label>Nama Layanan</label>
+        <br>
+        <input type="text" name="nama_layanan" required>
+
+        <br><br>
+
+        <label>Deskripsi</label>
+        <br>
+        <textarea name="deskripsi"></textarea>
+
+        <br><br>
+
+        <label>Harga (Rupiah)</label>
+        <br>
+        <input type="number" name="harga"
+               min="0" step="0.01" required>
+
+        <br><br>
+
+        <label>Estimasi Pengerjaan (Menit)</label>
+        <br>
+        <input type="number" name="estimasi_menit"
+               min="1" required>
+
+        <br><br>
+
+        <button type="submit">Simpan Layanan</button>
+
+    </form>
+
+    <br>
+    <a href="/layanan">Kembali</a>
+
+</body>
+</html>

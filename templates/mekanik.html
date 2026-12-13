@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Mekanik</title>
+</head>
+<body>
+
+    <h1>Data Mekanik Bengkel</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <a href="/mekanik/tambah">+ Tambah Mekanik</a>
+
+    <br><br>
+
+    <a href="/">Kembali ke Beranda</a>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nama Mekanik</th>
+                <th>No. Telepon</th>
+                <th>Alamat</th>
+                <th>Spesialisasi</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for m in mekanik %}
+            <tr>
+                <td>{{ m[0] }}</td>
+                <td>{{ m[1] }}</td>
+                <td>{{ m[2] }}</td>
+                <td>{{ m[3] }}</td>
+                <td>{{ m[4] }}</td>
+                <td>
+                    {% if m[5] == 1 %}
+                        Aktif
+                    {% else %}
+                        Nonaktif
+                    {% endif %}
+                </td>
+                <td>
+                    {% if m[5] == 1 %}
+                        <a href="/mekanik/edit/{{ m[0] }}">Edit</a>
+
+                        <form action="/mekanik/nonaktifkan/{{ m[0] }}"
+                            method="POST"
+                            style="display:inline;"
+                            onsubmit="return confirm('Nonaktifkan mekanik ini?');">
+
+                            <button type="submit">Nonaktifkan</button>
+
+                        </form>
+
+                    {% else %}
+
+                        <form action="/mekanik/aktifkan/{{ m[0] }}"
+                            method="POST"
+                            style="display:inline;"
+                            onsubmit="return confirm('Aktifkan kembali mekanik ini?');">
+
+                            <button type="submit">Aktifkan Kembali</button>
+
+                        </form>
+
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

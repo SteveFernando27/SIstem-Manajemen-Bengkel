@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pembayaran Servis</title>
+</head>
+<body>
+
+    <h2>Pembayaran Servis</h2>
+
+    <h3>Informasi Transaksi</h3>
+
+    <p>Nomor Servis: {{ servis[1] }}</p>
+    <p>Status Servis: {{ servis[2] }}</p>
+
+    <hr>
+
+    <h3>Ringkasan Tagihan</h3>
+
+    <p>Total Layanan: Rp{{ total_layanan }}</p>
+
+    <p>Total Sparepart: Rp{{ total_sparepart }}</p>
+
+    <h2>Total Tagihan: Rp{{ total_bayar }}</h2>
+
+    <hr>
+
+    <h3>Form Pembayaran</h3>
+
+    <form action="/servis/{{ servis[0] }}/pembayaran/simpan"
+          method="POST">
+
+        <label>Jumlah Dibayar</label>
+        <br>
+
+        <input type="number"
+               name="jumlah_dibayar"
+               min="1"
+               step="0.01"
+               required>
+
+        <br><br>
+
+        <label>Metode Pembayaran</label>
+        <br>
+
+        <select name="metode_bayar" required>
+            <option value="">-- Pilih Metode --</option>
+            <option value="Tunai">Tunai</option>
+            <option value="Transfer">Transfer</option>
+            <option value="QRIS">QRIS</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Proses Pembayaran</button>
+
+    </form>
+
+    <br>
+
+    <a href="/servis/{{ servis[0] }}/detail">
+        Kembali ke Detail Servis
+    </a>
+
+</body>
+</html>

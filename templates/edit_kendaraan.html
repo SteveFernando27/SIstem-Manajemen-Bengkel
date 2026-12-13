@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Kendaraan</title>
+</head>
+<body>
+
+    <h1>Edit Data Kendaraan</h1>
+
+    <form method="POST">
+
+        <label>Pemilik Kendaraan</label>
+        <br>
+
+        <select name="id_pelanggan" required>
+            {% for p in pelanggan %}
+            <option value="{{ p[0] }}"
+                {% if p[0] == kendaraan[1] %}selected{% endif %}>
+                {{ p[1] }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Nomor Polisi</label>
+        <br>
+        <input type="text" name="no_polisi"
+               value="{{ kendaraan[2] }}" required>
+
+        <br><br>
+
+        <label>Merk</label>
+        <br>
+        <input type="text" name="merk"
+               value="{{ kendaraan[3] or '' }}">
+
+        <br><br>
+
+        <label>Model</label>
+        <br>
+        <input type="text" name="model"
+               value="{{ kendaraan[4] or '' }}">
+
+        <br><br>
+
+        <label>Tahun</label>
+        <br>
+        <input type="number" name="tahun"
+               value="{{ kendaraan[5] or '' }}">
+
+        <br><br>
+
+        <label>Warna</label>
+        <br>
+        <input type="text" name="warna"
+               value="{{ kendaraan[6] or '' }}">
+
+        <br><br>
+
+        <button type="submit">Simpan Perubahan</button>
+
+    </form>
+
+    <br>
+    <a href="/kendaraan">Kembali</a>
+
+</body>
+</html>

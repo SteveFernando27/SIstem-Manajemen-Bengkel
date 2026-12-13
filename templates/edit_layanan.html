@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Layanan</title>
+</head>
+<body>
+
+    <h2>Edit Data Layanan</h2>
+
+    <form method="POST">
+
+        <label>Nama Layanan</label><br>
+        <input type="text" name="nama_layanan"
+               value="{{ layanan[1] }}" required>
+        <br><br>
+
+        <label>Deskripsi</label><br>
+        <textarea name="deskripsi">{{ layanan[2] or '' }}</textarea>
+        <br><br>
+
+        <label>Harga</label><br>
+        <input type="number" name="harga"
+               value="{{ layanan[3] }}" min="0"
+               step="0.01" required>
+        <br><br>
+
+        <label>Estimasi Menit</label><br>
+        <input type="number" name="estimasi_menit"
+               value="{{ layanan[4] or '' }}"
+               min="1">
+        <br><br>
+
+        <button type="submit">Simpan Perubahan</button>
+
+    </form>
+
+    <br>
+    <a href="{{ url_for('layanan') }}">Kembali</a>
+
+</body>
+</html>
